@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THE WORKBENCH — design tokens
+   Industrial workshop identity for a handyman's site.
+   ============================================================ */
+@theme {
+  /* Type roles */
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Work Sans", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Surfaces & ink */
+  --color-graphite: #211e1a; /* main ink / dark sections */
+  --color-graphite-800: #2c2721; /* raised card on dark */
+  --color-graphite-900: #16130f; /* deepest */
+  --color-putty: #e8e3d8; /* main light background (workshop wall) */
+  --color-putty-100: #f3efe7; /* raised light panel */
+
+  /* Accents */
+  --color-tape: #f4b315; /* tape-measure yellow — the signal */
+  --color-tape-600: #cc9109; /* darker yellow for borders/hover */
+  --color-steel: #2f4a58; /* steel blue — secondary */
+
+  /* Lines & muted text */
+  --color-line: #cbc3b4; /* hairline on light */
+  --color-line-dark: #39342c; /* hairline on dark */
+  --color-muted: #6e675b; /* muted text on light */
+  --color-muted-dark: #a79e8e; /* muted text on dark */
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-putty);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tape);
+  color: var(--color-graphite-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tape);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Display face wants tighter tracking + optical caps */
+.font-display {
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* ---------- Signature: tape-measure ruler ---------- */
+.ruler {
+  position: relative;
+  height: 46px;
+  background: var(--color-tape);
+  border-top: 2px solid var(--color-graphite);
+  border-bottom: 2px solid var(--color-graphite);
+  overflow: hidden;
+}
+/* minor ticks — every 10px, short, hanging from the top edge */
+.ruler::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-graphite) 0 1px,
+    transparent 1px 10px
+  );
+  opacity: 0.5;
+}
+/* major ticks — every 50px, tall */
+.ruler::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-graphite) 0 2px,
+    transparent 2px 50px
+  );
+}
+.ruler-nums {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-graphite);
+  padding-left: 5px;
+}
+.ruler-nums > span {
+  flex: 0 0 50px;
+}
+
+/* dark-variant ruler for use on graphite sections */
+.ruler--dark {
+  background: var(--color-graphite);
+  border-color: var(--color-tape);
+}
+.ruler--dark::before,
+.ruler--dark::after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-tape) 0 1px,
+    transparent 1px 10px
+  );
+}
+.ruler--dark::after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-tape) 0 2px,
+    transparent 2px 50px
+  );
+}
+.ruler--dark .ruler-nums {
+  color: var(--color-tape);
+}
+
+/* ---------- Textures ---------- */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(33, 30, 26, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 30, 26, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.grid-paper--dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 179, 21, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 179, 21, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(33, 30, 26, 0.14) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+/* ---------- Figure / photo placeholder ---------- */
+.figure {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-graphite-800);
+}
+.figure-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-muted-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.figure-ph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(167, 158, 142, 0.08) 0 2px,
+    transparent 2px 10px
+  );
+}
+.figure-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Scroll reveal — toggled by useReveal hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
